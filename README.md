@@ -73,3 +73,4 @@ func strPtr(s string) *string { return &s }
 | `GetResult(ctx, identifier)` | Busca resultado por identifier |
 
 
+
