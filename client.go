@@ -30,14 +30,20 @@ type Options struct {
 	TimeoutMs int
 }
 
+const defaultBaseURL = "https://api.useflagly.com.br"
+
 // New creates a new Flagly Client.
 func New(opts Options) *Client {
 	timeout := 10 * time.Second
 	if opts.TimeoutMs > 0 {
 		timeout = time.Duration(opts.TimeoutMs) * time.Millisecond
 	}
+	baseURL := opts.BaseURL
+	if baseURL == "" {
+		baseURL = defaultBaseURL
+	}
 	return &Client{
-		baseURL: strings.TrimRight(opts.BaseURL, "/"),
+		baseURL: strings.TrimRight(baseURL, "/"),
 		token:   opts.Token,
 		httpClient: &http.Client{
 			Timeout: timeout,
