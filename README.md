@@ -71,3 +71,5 @@ func strPtr(s string) *string { return &s }
 | `GetScenarioCache(ctx, slug, identifier)` | Lê o cache de um scenario |
 | `Initialize(ctx, payload, environment)` | Inicializa flags (producer) |
 | `GetResult(ctx, identifier)` | Busca resultado por identifier |
+
+
