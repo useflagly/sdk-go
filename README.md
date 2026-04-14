@@ -1,6 +1,6 @@
-# sdk-go — Flagly SDK para Go
+# sdk-go
 
-SDK Go para a API de feature flags da Flagly.
+SDK Go para a API de feature flags da UseFlagly.
 
 ## Instalação
 
@@ -22,7 +22,7 @@ import (
 )
 
 func main() {
-    client := flagly.New(flagly.Options{
+    client := useflagly.New(useflagly.Options{
         Token: "seu-api-token",
         // BaseURL padrão: https://api.useflagly.com.br
     })

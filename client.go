@@ -1,6 +1,6 @@
-// Package flagly provides a client for the Flagly feature-flag API.
+// Package useflagly provides a client for the UseFlagly feature-flag API.
 // All endpoints are under /validate and use the ValidateBody contract.
-package flagly
+package useflagly
 
 import (
 	"bytes"
@@ -16,7 +16,7 @@ import (
 	"github.com/useflagly/sdk-go/models"
 )
 
-// Client is the Flagly SDK client.
+// Client is the UseFlagly SDK client.
 type Client struct {
 	baseURL    string
 	token      string
@@ -32,7 +32,7 @@ type Options struct {
 
 const defaultBaseURL = "https://api.useflagly.com.br"
 
-// New creates a new Flagly Client.
+// New creates a new UseFlagly Client.
 func New(opts Options) *Client {
 	timeout := 10 * time.Second
 	if opts.TimeoutMs > 0 {
@@ -56,14 +56,14 @@ func (c *Client) do(ctx context.Context, method, path string, body any, environm
 	if body != nil {
 		b, err := json.Marshal(body)
 		if err != nil {
-			return nil, fmt.Errorf("flagly: marshal request: %w", err)
+			return nil, fmt.Errorf("useflagly: marshal request: %w", err)
 		}
 		reqBody = bytes.NewReader(b)
 	}
 
 	req, err := http.NewRequestWithContext(ctx, method, c.baseURL+path, reqBody)
 	if err != nil {
-		return nil, fmt.Errorf("flagly: new request: %w", err)
+		return nil, fmt.Errorf("useflagly: new request: %w", err)
 	}
 
 	req.Header.Set("Content-Type", "application/json")
@@ -76,7 +76,7 @@ func (c *Client) do(ctx context.Context, method, path string, body any, environm
 
 	resp, err := c.httpClient.Do(req)
 	if err != nil {
-		return nil, fmt.Errorf("flagly: http: %w", err)
+		return nil, fmt.Errorf("useflagly: http: %w", err)
 	}
 	defer resp.Body.Close()
 
@@ -86,11 +86,11 @@ func (c *Client) do(ctx context.Context, method, path string, body any, environm
 
 	respBody, err := io.ReadAll(resp.Body)
 	if err != nil {
-		return nil, fmt.Errorf("flagly: read response: %w", err)
+		return nil, fmt.Errorf("useflagly: read response: %w", err)
 	}
 
 	if resp.StatusCode >= 400 {
-		return nil, fmt.Errorf("flagly: server error %d: %s", resp.StatusCode, string(respBody))
+		return nil, fmt.Errorf("useflagly: server error %d: %s", resp.StatusCode, string(respBody))
 	}
 
 	return respBody, nil
