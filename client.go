@@ -16,6 +16,22 @@ import (
 	"github.com/useflagly/sdk-go/models"
 )
 
+// FlaglyError is returned when the server responds with an HTTP error status.
+type FlaglyError struct {
+	StatusCode int
+	Body       string
+}
+
+func (e *FlaglyError) Error() string {
+	return fmt.Sprintf("useflagly: server error %d: %s", e.StatusCode, e.Body)
+}
+
+// IsSubscriptionError returns true when the error is a 403 (plan expired / suspended).
+func (e *FlaglyError) IsSubscriptionError() bool { return e.StatusCode == 403 }
+
+// IsUnauthorized returns true when the error is a 401.
+func (e *FlaglyError) IsUnauthorized() bool { return e.StatusCode == 401 }
+
 // Client is the UseFlagly SDK client.
 type Client struct {
 	baseURL    string
@@ -90,7 +106,7 @@ func (c *Client) do(ctx context.Context, method, path string, body any, environm
 	}
 
 	if resp.StatusCode >= 400 {
-		return nil, fmt.Errorf("useflagly: server error %d: %s", resp.StatusCode, string(respBody))
+		return nil, &FlaglyError{StatusCode: resp.StatusCode, Body: string(respBody)}
 	}
 
 	return respBody, nil
