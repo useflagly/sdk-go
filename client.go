@@ -32,6 +32,9 @@ func (e *FlaglyError) IsSubscriptionError() bool { return e.StatusCode == 403 }
 // IsUnauthorized returns true when the error is a 401.
 func (e *FlaglyError) IsUnauthorized() bool { return e.StatusCode == 401 }
 
+// IsNetworkError returns true when the request failed at the network level (no HTTP response).
+func (e *FlaglyError) IsNetworkError() bool { return e.StatusCode == 0 }
+
 // Client is the UseFlagly SDK client.
 type Client struct {
 	baseURL    string
@@ -92,7 +95,7 @@ func (c *Client) do(ctx context.Context, method, path string, body any, environm
 
 	resp, err := c.httpClient.Do(req)
 	if err != nil {
-		return nil, fmt.Errorf("useflagly: http: %w", err)
+		return nil, &FlaglyError{StatusCode: 0, Body: err.Error()}
 	}
 	defer resp.Body.Close()
 
